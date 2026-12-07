@@ -13,7 +13,7 @@ triggers:
 - status summary
 metadata:
   author: Indigo Karasu (indigokarasu)
-  version: "2.15.0"
+  version: "2.16.0"
   hermes:
     category: productivity
     tags:
