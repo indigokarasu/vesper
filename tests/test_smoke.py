@@ -32,7 +32,7 @@ class TestInternalMaintenanceGate(unittest.TestCase):
     """
 
     def test_catches_the_two_delivered_offenders(self):
-        """The exact strings that reached Jared's inbox on 09-28 and 09-29."""
+        """The exact strings that reached the owner's inbox on 09-28 and 09-29."""
         offenders = [
             ("Chronicle context engine: 51 init failures across 9 hours (06:42-15:30 PDT), "
              "peak 10/hour. All self-healed via heuristic fallback. Duplicate-core hypothesis "
@@ -154,7 +154,7 @@ class TestDeliveryStatus(unittest.TestCase):
 class TestDupGuard(unittest.TestCase):
     """The guard must never suppress a send, and must always catch a real one.
 
-    A false 'delivered' here means Jared silently stops getting a briefing, so
+    A false 'delivered' here means the owner silently stops getting a briefing, so
     the half-written-flag case is pinned explicitly.
     """
 

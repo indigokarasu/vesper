@@ -4,7 +4,7 @@ Read this before running a generator cron (`vesper:morning` / `vesper:evening`) 
 
 ## 1. Duplicate-fire guard — run FIRST, before gathering any signals
 
-Generator crons re-fire routinely; rewriting today's canonical file resets `delivered` to false and emails Jared a duplicate briefing with identical content.
+Generator crons re-fire routinely; rewriting today's canonical file resets `delivered` to false and emails the owner a duplicate briefing with identical content.
 
 Run `python3 scripts/dup_guard.py --type <morning|evening>`:
 

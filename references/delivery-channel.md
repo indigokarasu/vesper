@@ -1,9 +1,9 @@
 # Briefing delivery channel — EMAIL ONLY
 
-**Rule (Jared, restated 2026-09-25 after ~100 prior statements): all Vesper
+**Rule (owner, restated 2026-09-25 after ~100 prior statements): all Vesper
 briefings go to EMAIL. Never Telegram.**
 
-- `jared.zimmerman@gmail.com` is the briefing recipient.
+- `<owner-email>` is the briefing recipient.
 - Sender: `skills/ocas-dispatch/scripts/briefing_deliver.py` — the single sender.
 - Both `morning` and `evening` use the same `send_email()` path. There is no
   Telegram branch and there must not be one.

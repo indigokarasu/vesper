@@ -5,7 +5,7 @@ The briefing generator cron (vesper:morning / vesper:evening) re-fires
 routinely: 2026-09-19, 09-22, 09-23, 09-25 and 09-26 each ran twice. The
 per-file store is the delivery contract, and briefing_deliver.py sends anything
 not already marked delivered. So a second run that rewrites the canonical file
-with a fresh ``delivered: false`` resets the flag and emails Jared a duplicate
+with a fresh ``delivered: false`` resets the flag and emails the owner a duplicate
 briefing with identical content.
 
 This guard is the programmatic answer: before generating, a run asks whether

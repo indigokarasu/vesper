@@ -27,10 +27,10 @@ metadata:
       default: mx.indigo.karasu@gmail.com
     - key: VESPER_OWNER_EMAIL
       description: Recipient address for briefings
-      default: jared.zimmerman@gmail.com
+      default: "<owner-email>"
     - key: OCAS_OPERATOR_EMAIL
       description: Fallback recipient alias
-      default: jared.zimmerman@gmail.com
+      default: "<owner-email>"
     - key: AGENT_ROOT
       description: Hermes agent root
       default: ~/.hermes
@@ -84,7 +84,7 @@ Read `references/signal_filtering.md` for full rules.
 
 ## Formatting rules
 
-- **Delivery volume:** Only morning/evening vesper briefings may be emailed — no other job or skill emails Jared. Proactive findings surface inside the next briefing instead.
+- **Delivery volume:** Only morning/evening vesper briefings may be emailed — no other job or skill emails the owner. Proactive findings surface inside the next briefing instead.
 
 Read `references/briefing_templates.md` (structure + examples), `references/html-templates.md` (HTML layout), `references/weather-codes.md` (weather rendering).
 
@@ -102,7 +102,7 @@ Key constraints:
 - `vesper.briefing.morning` — generate morning briefing
 - `vesper.briefing.evening` — generate evening briefing
 - `vesper.briefing.manual` — on-demand briefing
-- `vesper.briefing.deliver` — deliver undelivered briefings by EMAIL only (owner rule, 2026-09-25; no Telegram). Automated: Dispatch's `briefing_deliver.py` via `dispatch:briefing-deliver` cron, both to `jared.zimmerman@gmail.com`. Manual fallback: scan files for non-delivered status, render HTML, send via MCP, update both file and `briefings.jsonl`. Cron fallback without the email MCP: `python3 scripts/delivery_check.py --type <morning|evening|all> --deliver`. See `references/delivery-channel.md` — a docstring is not enforcement.
+- `vesper.briefing.deliver` — deliver undelivered briefings by EMAIL only (owner rule, 2026-09-25; no Telegram). Automated: Dispatch's `briefing_deliver.py` via `dispatch:briefing-deliver` cron, both to `<owner-email>`. Manual fallback: scan files for non-delivered status, render HTML, send via MCP, update both file and `briefings.jsonl`. Cron fallback without the email MCP: `python3 scripts/delivery_check.py --type <morning|evening|all> --deliver`. See `references/delivery-channel.md` — a docstring is not enforcement.
 - `vesper.briefing.check` — inspect the latest briefing file (`scripts/check_briefing.py`)
 - `vesper.decisions.pending` — list unacted decision requests
 - `vesper.config.set` — update schedule, sections, delivery
